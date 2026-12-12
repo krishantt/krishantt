@@ -91,7 +91,7 @@ I am a software engineer who loves turning complex ideas into practical products
 
 - [Voxel Engine](https://github.com/krishantt/voxel_engine): Minecraft-inspired engine for rendering 3D worlds with efficient voxel meshing.
 - [Binary Plan MLM](https://github.com/krishantt/binary-plan-mlm): Network marketing tree simulation using algorithmic structures such as AVL Trees and Kruskal's.
-- [Chess](https://github.com/bigya_01/chess_rl): Multiplayer chess with AI-backed logic and a custom interface built with SMFL graphics.
+- [Chess](https://github.com/bigya01/chess_rl): Multiplayer chess with AI-backed logic and a custom interface built with SMFL graphics.
 - [Agrify](https://github.com/krishtimil/agrify): Flutter application built to simplify day-to-day work for farmers.
 
 ## Education
