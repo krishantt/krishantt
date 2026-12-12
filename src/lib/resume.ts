@@ -303,7 +303,8 @@ function drawExperienceBlock(
   cursor: PdfCursor,
   roleTitle: string,
   company: string,
-  rightLines: string[],
+  meta: string,
+  period: string,
   bullets: string[],
   skills?: string[]
 ) {
@@ -314,7 +315,7 @@ function drawExperienceBlock(
   const titleLines = splitLines(
     doc,
     `${roleTitle} - ${company}`,
-    LEFT_COLUMN_WIDTH
+    CONTENT_WIDTH
   )
   const titleHeight = titleLines.length * 4.8
 
@@ -330,15 +331,23 @@ function drawExperienceBlock(
     ? splitLines(doc, skillsText, LEFT_COLUMN_WIDTH - 4).length * 4.2
     : 0
 
-  const rightHeight = measureRightColumnHeight(doc, rightLines)
-  const headerHeight = Math.max(titleHeight, rightHeight)
+  // Second line: employment type and location on the left, dates on the right.
+  const metaLineHeight = 4.4
+  const headerHeight = titleHeight + metaLineHeight
   const totalHeight = headerHeight + bulletsHeights + skillsHeight + 4
 
   ensureSpace(doc, cursor, totalHeight)
 
   setFont(doc, 10.2, "bold", BLACK)
   doc.text(titleLines, leftX, leftTop)
-  drawRightColumn(doc, leftTop, rightLines)
+
+  const metaY = leftTop + titleHeight
+  setFont(doc, 9, "italic", GRAY)
+  if (meta) {
+    doc.text(meta, leftX, metaY)
+  }
+  setFont(doc, 9, "normal", GRAY)
+  doc.text(period, PAGE_MARGIN + CONTENT_WIDTH - doc.getTextWidth(period), metaY)
 
   cursor.y = leftTop + headerHeight + 0.8
 
@@ -471,17 +480,13 @@ function writeExperience(doc: jsPDF, cursor: PdfCursor) {
     }
 
     item.roles.forEach((role) => {
-      const rightLines = [
-        formatResumeRoleMeta(role),
-        formatResumeRolePeriod(role),
-      ].filter(Boolean)
-
       drawExperienceBlock(
         doc,
         cursor,
         role.title,
         item.org,
-        rightLines,
+        formatResumeRoleMeta(role),
+        formatResumeRolePeriod(role),
         role.points,
         role.skills
       )
