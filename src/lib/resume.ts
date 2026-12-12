@@ -183,6 +183,15 @@ function writeSectionTitle(doc: jsPDF, cursor: PdfCursor, title: string) {
   cursor.y += 4.8
 }
 
+// Employment type sits beside location so overlapping dates read as
+// part-time or contract work rather than unexplained double employment.
+export function formatResumeRoleMeta(role: {
+  employmentType?: string
+  location?: string
+}) {
+  return [role.employmentType, role.location].filter(Boolean).join(", ")
+}
+
 function formatResumeRolePeriod(role: {
   start: { year: number; month: number }
   end?: { year: number; month: number }
@@ -463,7 +472,7 @@ function writeExperience(doc: jsPDF, cursor: PdfCursor) {
 
     item.roles.forEach((role) => {
       const rightLines = [
-        role.location ?? "",
+        formatResumeRoleMeta(role),
         formatResumeRolePeriod(role),
       ].filter(Boolean)
 
