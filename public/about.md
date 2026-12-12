@@ -94,7 +94,7 @@ I am a software engineer who loves turning complex ideas into practical products
 
 ### Bachelor of Engineering, Computer Engineering
 
-- Pulchowk Campus (2022 - 2026)
+- Tribhuvan University, Institute of Engineering, Pulchowk Campus (2022 - 2026)
 
 - Graduated July 2026.
 - Major Project: Dual-verifiable Federated Leaning using ZKPs.
