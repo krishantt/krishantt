@@ -103,7 +103,7 @@ I am a software engineer who loves turning complex ideas into practical products
 
 ### Grade 11/12, Science
 
-- SOS Herman Gmeiner Secondary School Gandaki (GPA: 3.54/4)
+- SOS Herman Gmeiner Secondary School Gandaki (Grade XII GPA: 3.57/4)
 
 ### SEE
 
