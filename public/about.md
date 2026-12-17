@@ -99,7 +99,7 @@ I am a software engineer who loves turning complex ideas into practical products
 - Graduated July 2026.
 - Major Project: Dual-verifiable Federated Learning using ZKPs.
 - Minor project: Built a serverless platform.
-- Ranked in the top 0.8% among 13,000 entrance applicants.
+- Ranked 89th of roughly 13,500 applicants in the national engineering entrance examination.
 
 ### Grade 11/12, Science
 
