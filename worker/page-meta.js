@@ -1,3 +1,4 @@
+import sections from "../src/content/sections.json" with { type: "json" }
 // Per-route <head> metadata, injected into the SPA shell by the worker so that
 // crawlers and link-preview bots (which do not run JS) see the right page.
 
@@ -18,6 +19,11 @@ export function pageMetaFor(pathname, posts) {
 
   if (path === "/") {
     return { title: NAME, description: DEFAULT_DESCRIPTION, url: `${SITE}/`, image: DEFAULT_IMAGE, type: "website" }
+  }
+
+  if (Object.hasOwn(sections, path)) {
+    const [title, description] = sections[path]
+    return { title: `${title} | ${NAME}`, description, url: SITE + path, image: DEFAULT_IMAGE, type: "website" }
   }
 
   if (path === "/about") {

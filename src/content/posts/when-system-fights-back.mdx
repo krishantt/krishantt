@@ -32,7 +32,7 @@ To introduce the madness, I picked Chaos Mesh - a tool that specializes in orche
 
 Our first experiment was simple: inject 500ms latency into the payment gateway service. The goal? Test whether our retry mechanisms and circuit breakers would hold up. Here's how it looked in code:
 
-```yaml
+```yaml title="payment-gateway-latency.yaml"
 apiVersion: chaos-mesh.org/v1alpha1
 kind: NetworkChaos
 metadata:
@@ -53,6 +53,10 @@ When I hit deploy, Ravi leaned in. "So, what happens if this crashes everything?
 "Then we fix it," I said. "And I owe you lunch."
 
 The system initially seemed fine. Hystrix, our circuit breaker library, kicked in like a pro, cutting off failing requests. But then... the unexpected happened. Our retry logic went berserk, spawning an avalanche of redundant requests. Instead of handling the delay gracefully, we'd created a self-inflicted DDoS (Distributed Denial-of-Service). Ravi just raised an eyebrow and said, "You're really bad at keeping lunch money."
+
+<Aside>The demo uses sample requests. Both failure scenarios simulate the same slow service.</Aside>
+
+<RetryStorm />
 
 Fixing the fallout was a journey of discovery. First, we revamped our retry logic with exponential backoff - a strategy that makes each retry wait progressively longer, like a kid testing a parent's patience. Then, we fine-tuned our load balancer to handle spikes more gracefully. Finally, we expanded our observability stack, adding metrics for retries, circuit breaker activity, and overall system health.
 

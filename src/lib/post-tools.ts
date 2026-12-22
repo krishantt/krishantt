@@ -67,3 +67,16 @@ export function getTagCounts(posts: PostLike[]) {
 export function tagHref(tag: string) {
   return `/blog?tag=${encodeURIComponent(tag)}`
 }
+
+/** Up to `limit` posts that share at least one tag with `slug`, excluding itself. */
+export function getRelatedPosts<T extends PostLike & { slug: string; title: string }>(
+  posts: T[],
+  slug: string,
+  limit = 3
+): T[] {
+  const current = posts.find(p => p.slug === slug)
+  if (!current) return []
+  return posts
+    .filter(p => p.slug !== slug && p.tags.some(t => current.tags.includes(t)))
+    .slice(0, limit)
+}

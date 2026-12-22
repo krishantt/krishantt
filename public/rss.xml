@@ -5,8 +5,19 @@
     <link>https://krishant.com.np/blog</link>
     <description>Essays and notes on software systems by Krishant Timilsina.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 25 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://krishant.com.np/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>I’m Trying to Automate My Life. So Far I’ve Automated My Bathroom Scale.</title>
+      <link>https://krishant.com.np/blog/automating-my-bathroom-scale</link>
+      <guid isPermaLink="true">https://krishant.com.np/blog/automating-my-bathroom-scale</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>I wanted to get one number from my bathroom scale into Apple Health. Somewhere along the way I ended up writing an iOS app, a Bluetooth packet decoder and a shell script to keep the app on my phone.</description>
+      <category>Automation</category>
+      <category>Swift</category>
+      <category>Bluetooth</category>
+      <category>SoftwareEngineering</category>
+    </item>
     <item>
       <title>Building the Factory, Not the Feature: How I Work with AI Agents</title>
       <link>https://krishant.com.np/blog/building-the-software-factory</link>

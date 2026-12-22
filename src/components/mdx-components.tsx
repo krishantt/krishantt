@@ -1,5 +1,8 @@
 import { Children, isValidElement, type ReactNode } from "react"
 
+import { CodeBlock } from "@/components/code-block"
+import { RetryStorm } from "./retry-storm"
+import { Aside } from "@/components/margin-note"
 import { slugify } from "@/lib/post-tools"
 
 function textOf(node: ReactNode): string {
@@ -32,4 +35,7 @@ function anchored(Tag: "h2" | "h3") {
 export const mdxComponents = {
   h2: anchored("h2"),
   h3: anchored("h3"),
+  pre: CodeBlock,
+  Aside,
+  RetryStorm,
 }

@@ -1,0 +1,110 @@
+.skyline {
+  --sky: #d9e8e9;
+  --sunlight: #acc6c4;
+  --ink: #366662;
+  --orb: #ebac70;
+}
+.skyline.golden {
+  --sky: #f7d5b1;
+  --sunlight: #d79a73;
+  --ink: #814a35;
+  --orb: #f1854e;
+}
+.skyline.night {
+  --sky: #273d59;
+  --sunlight: #536e81;
+  --ink: #25394a;
+  --orb: #fff1c9;
+}
+.dark .skyline {
+  --ink: #b7d1cc;
+  --sunlight: #415c61;
+  --sky: #233c45;
+}
+.dark .skyline.golden {
+  --sunlight: #955d44;
+  --sky: #5a3c3a;
+}
+.dark .skyline.night {
+  --sky: #141f33;
+  --sunlight: #344964;
+}
+.panorama {
+  position: relative;
+  overflow: hidden;
+  height: clamp(122px, 14vw, 190px);
+  background: linear-gradient(
+    var(--background),
+    var(--sky) 37%,
+    var(--background) 99%
+  );
+}
+.panorama svg {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  width: max(100%, 850px);
+  height: 100%;
+  transition: filter 0.6s;
+}
+.dark .panorama svg {
+  filter: saturate(0.8);
+}
+.summit {
+  position: absolute;
+  left: 50.5%;
+  top: 23%;
+  width: 74px;
+  height: 64px;
+  translate: -50% -30%;
+}
+.summit span {
+  position: absolute;
+  left: 50%;
+  top: 75%;
+  translate: -50%;
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 4px 10px;
+  background: var(--background);
+  color: var(--foreground);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.summit:is(:hover, :focus-visible, [aria-expanded="true"]) span {
+  opacity: 1;
+}
+.cloud {
+  animation: clouds 38s ease-in-out infinite alternate;
+}
+.paraglider {
+  animation: glide 16s ease-in-out infinite alternate;
+}
+@keyframes clouds {
+  to {
+    transform: translateX(86px);
+  }
+}
+@keyframes glide {
+  from {
+    transform: translate(-44px, 4px);
+  }
+  to {
+    transform: translate(62px, 22px);
+  }
+}
+@media (max-width: 600px) {
+  .paraglider {
+    translate: 94px 0;
+  }
+  .panorama svg {
+    width: 760px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .paraglider {
+    animation: none;
+  }
+}

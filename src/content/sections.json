@@ -1,0 +1,11 @@
+{
+  "/work": ["Side projects", "Things I build in my own time. Try the little demos below."],
+  "/now": ["Now", "What’s keeping me busy in Pokhara."],
+  "/uses": ["Uses", "My desk in Pokhara. Pick a number to see what I use."],
+  "/lab": ["Lab", "Experiments you can run here. This one simulates a retry storm."],
+  "/photos": ["Photos", "Manang, Nepal · Two shades of blue."],
+  "/shelf": ["Shelf", "A reading list for people who run software."],
+  "/changelog": ["Changelog", "A few milestones in my life and work."],
+  "/guestbook": ["Guestbook", "Leave a note and mark your corner of the world."],
+  "/colophon": ["Colophon", "How I made this site."]
+}

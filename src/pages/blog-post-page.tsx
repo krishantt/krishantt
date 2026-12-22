@@ -2,10 +2,12 @@ import { useCallback, useState, type ComponentType } from "react"
 import { Link, Navigate, useParams } from "react-router-dom"
 
 import { mdxComponents } from "@/components/mdx-components"
+import { PostRow } from "@/components/post-row"
+import { ReadingProgress } from "@/components/reading-progress"
 import { getAllPosts, getPostBySlug } from "@/lib/blog"
 import { usePageMetadata } from "@/lib/metadata"
 import { personalInfo } from "@/lib/personal-info"
-import { getAdjacentPosts, tagHref } from "@/lib/post-tools"
+import { getAdjacentPosts, getRelatedPosts, tagHref } from "@/lib/post-tools"
 import { formatDate } from "@/utils/format-date"
 
 export function BlogPostPage() {
@@ -79,7 +81,9 @@ export function BlogPostPage() {
     )
   }
 
-  const { newer, older } = getAdjacentPosts(getAllPosts(), post.slug)
+  const allPosts = getAllPosts()
+  const { newer, older } = getAdjacentPosts(allPosts, post.slug)
+  const related = getRelatedPosts(allPosts, post.slug, 3)
   const showContents = headings.length >= 4
   // MDX content accepts a `components` map; BlogPost types it as a bare component.
   const Content = post.Content as ComponentType<{
@@ -88,6 +92,7 @@ export function BlogPostPage() {
 
   return (
     <article>
+      <ReadingProgress />
       <header>
         <h1 className="voice text-[1.875rem] leading-[1.15] tracking-[-0.02em] text-balance sm:text-[2.25rem]">
           {post.title}
@@ -164,6 +169,22 @@ export function BlogPostPage() {
             </Link>
           ) : null}
         </nav>
+      ) : null}
+
+      {related.length > 0 ? (
+        <section aria-labelledby="related-heading" className="rule mt-16 pt-5">
+          <h2
+            id="related-heading"
+            className="text-meta uppercase tracking-widest text-muted-foreground"
+          >
+            Related
+          </h2>
+          <ul className="mt-1">
+            {related.map((p) => (
+              <PostRow key={p.slug} post={p} />
+            ))}
+          </ul>
+        </section>
       ) : null}
 
       <div className="rule mt-10 flex flex-wrap items-baseline justify-between gap-y-2 pt-5 text-[0.9375rem]">

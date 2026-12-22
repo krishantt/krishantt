@@ -1,5 +1,17 @@
 [
   {
+    "slug": "automating-my-bathroom-scale",
+    "title": "I’m Trying to Automate My Life. So Far I’ve Automated My Bathroom Scale.",
+    "date": "2026-12-23",
+    "summary": "I wanted to get one number from my bathroom scale into Apple Health. Somewhere along the way I ended up writing an iOS app, a Bluetooth packet decoder and a shell script to keep the app on my phone.",
+    "tags": [
+      "Automation",
+      "Swift",
+      "Bluetooth",
+      "SoftwareEngineering"
+    ]
+  },
+  {
     "slug": "building-the-software-factory",
     "title": "Building the Factory, Not the Feature: How I Work with AI Agents",
     "date": "2026-11-25",

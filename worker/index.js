@@ -1,3 +1,4 @@
+import { community } from "./community.ts"
 import postIndex from "../src/content/post-index.json"
 import { createResumePdf } from "../src/lib/resume.ts"
 import { rewriteHead } from "./head.js"
@@ -116,6 +117,7 @@ function markdownPathFor(pathname) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    if (url.pathname === "/api/guestbook" || url.pathname === "/api/listening") return community(request, env)
     const override = STATIC_OVERRIDES[url.pathname]
 
     if (override) {

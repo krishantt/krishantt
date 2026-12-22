@@ -1,3 +1,4 @@
+import sections from "../src/content/sections.json" with { type: "json" }
 import { promises as fs } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -101,6 +102,7 @@ async function generateSitemap() {
 
   const staticUrls = [
     { loc: `${baseUrl}/`, changefreq: "weekly", priority: "1.0" },
+    ...Object.keys(sections).map(path => ({ loc: baseUrl + path, changefreq: "monthly", priority: "0.6" })),
     { loc: `${baseUrl}/about`, changefreq: "monthly", priority: "0.8" },
     {
       loc: `${baseUrl}/blog`,

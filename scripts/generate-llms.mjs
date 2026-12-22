@@ -77,7 +77,10 @@ async function readPosts() {
         slug: fileName.replace(/\.mdx$/, ""),
         // Local build input, not untrusted content.
         meta: new Function(`return (${metaSource})`)(),
-        body: source.replace(META_PATTERN, "").trim(),
+        body: source.replace(META_PATTERN, "")
+          .replace(/<Aside>(.*?)<\/Aside>/g, "> $1")
+          .replaceAll("<RetryStorm />", "[Try the retry simulator](https://krishant.com.np/lab)")
+          .trim(),
       }
     })
   )

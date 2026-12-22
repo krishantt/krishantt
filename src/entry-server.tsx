@@ -1,3 +1,4 @@
+import sections from "../src/content/sections.json"
 import { StrictMode } from "react"
 import { renderToString } from "react-dom/server"
 import { StaticRouter } from "react-router"
@@ -19,5 +20,11 @@ export function render(url: string) {
 }
 
 export function routes() {
-  return ["/", "/about", "/blog", ...getAllPosts().map((p) => `/blog/${p.slug}`)]
+  return [
+    "/",
+    "/about",
+    "/blog",
+    ...Object.keys(sections),
+    ...getAllPosts().map((p) => `/blog/${p.slug}`),
+  ]
 }
