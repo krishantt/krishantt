@@ -96,6 +96,12 @@ export function Guestbook() {
                   y: pin?.y ?? null,
                 }),
               })
+              if (r.status === 429) {
+                setStatus(
+                  "That’s a lot of notes. Give it a minute, then try again."
+                )
+                return
+              }
               if (!r.ok) throw Error()
               const entry = await r.json()
               setNotes((old) => [entry, ...old])

@@ -44,11 +44,12 @@ The post will automatically appear in `/blog` and be available at `/blog/<slug>`
 
 ## Interactive pages
 
-Vite keeps guestbook entries in memory until the server restarts. For a persistent
-guestbook, bind a dedicated Cloudflare KV namespace as `GUESTBOOK` on the Worker.
-Without that binding the guestbook reports that it is offline. Entries are public
+Vite keeps guestbook entries in memory until the server restarts. In production they
+live in the Cloudflare KV namespace bound as `GUESTBOOK`, and `GUESTBOOK_LIMIT` allows
+3 notes a minute per IP address. Without the KV binding the guestbook is offline.
+To remove a note, delete its key from the namespace in the Cloudflare dashboard. Entries are public
 and appear immediately, with at most 50 displayed. Each KV key is one entry.
-Set rate limits before exposing submissions publicly. Map pins are optional and
+Map pins are optional and
 selected manually. The map uses [Natural Earth land outlines](https://www.naturalearthdata.com/).
 
 The listening indicator stays hidden without server-side Spotify settings.

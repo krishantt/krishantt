@@ -12,7 +12,15 @@ test("every section has a canonical page", () => {
 })
 test("guestbook validates origin, note length and coordinates before saving public fields", async () => {
   const entries = new Map()
+  let allowed = true
+  const limitedKeys = []
   const env = {
+    GUESTBOOK_LIMIT: {
+      async limit({ key }) {
+        limitedKeys.push(key)
+        return { success: allowed }
+      },
+    },
     GUESTBOOK: {
       async list() {
         return { keys: [...entries.keys()].map((name) => ({ name })) }
@@ -35,6 +43,7 @@ test("guestbook validates origin, note length and coordinates before saving publ
         method: "POST",
         headers: {
           origin,
+          "cf-connecting-ip": "203.0.113.7",
           "content-type": "application/json",
           "content-length": String(json.length),
         },
@@ -53,6 +62,12 @@ test("guestbook validates origin, note length and coordinates before saving publ
     expect((await post({ ...data, ...invalid })).status).toBe(400)
   }
   expect((await post({ ...data, extra: "private" })).status).toBe(201)
+  allowed = false
+  expect((await post(data)).status).toBe(429)
+  expect(new Set(limitedKeys)).toEqual(new Set(["203.0.113.7"]))
+  delete env.GUESTBOOK_LIMIT
+  expect((await post(data)).status).toBe(503)
+  // Only the one accepted note was saved, and reading needs no limiter.
   expect(await (await community(new Request(url), env)).json()).toEqual([data])
 })
 test("unconfigured services do not show fabricated content", async () => {

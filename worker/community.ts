@@ -6,6 +6,9 @@ type Store = {
 }
 type Env = {
   GUESTBOOK?: Store
+  GUESTBOOK_LIMIT?: {
+    limit(options: { key: string }): Promise<{ success: boolean }>
+  }
   SPOTIFY_CLIENT_ID?: string
   SPOTIFY_CLIENT_SECRET?: string
   SPOTIFY_REFRESH_TOKEN?: string
@@ -81,6 +84,13 @@ export async function community(request: Request, env: Env) {
     return new Response(null, { status: 403 })
   if (Number(request.headers.get("Content-Length") ?? Infinity) > 4096)
     return new Response(null, { status: 413 })
+  // Refuse public writes if the limiter binding is ever missing.
+  if (!env.GUESTBOOK_LIMIT) return new Response(null, { status: 503 })
+  const { success } = await env.GUESTBOOK_LIMIT.limit({
+    key: request.headers.get("CF-Connecting-IP") ?? "unknown",
+  })
+  if (!success)
+    return new Response(null, { status: 429, headers: { "Retry-After": "60" } })
   const body = (await request.json().catch(() => null)) as Entry | null
   if (!body || typeof body.name !== "string" || typeof body.note !== "string")
     return new Response(null, { status: 400 })

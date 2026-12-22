@@ -61,7 +61,11 @@ export default defineConfig({
             headers: req.headers as Record<string, string>,
             body: chunks.length ? Buffer.concat(chunks) : undefined,
           })
-          const result = await community(request, { ...process.env, GUESTBOOK })
+          const result = await community(request, {
+            ...process.env,
+            GUESTBOOK,
+            GUESTBOOK_LIMIT: { limit: async () => ({ success: true }) },
+          })
           res.writeHead(result.status, Object.fromEntries(result.headers))
           res.end(await result.text())
         })
